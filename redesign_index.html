@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -7,153 +8,697 @@
   <meta name="theme-color" content="#990000">
   <title>Judo Club Alt Garge e.V.</title>
   <link rel="icon" href="images/favicon.png">
+
+  <!-- Google Fonts: Open Source -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
       color-scheme: light;
       --red: #990000;
       --red-dark: #720000;
+      --blue: #173B70;
+      --blue-light: #dce8f7;
       --ink: #202020;
       --muted: #656565;
       --paper: #fff;
       --mist: #eeefef;
-      --plum: #3f333f;
       --line: #dedede;
       --radius: 1.15rem;
       --shadow: 0 1rem 2.5rem rgb(0 0 0 / 8%);
       --content: 72rem;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
     body {
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    img, video { display: block; max-width: 100%; }
-    a { color: var(--red); text-underline-offset: .2em; }
-    a:hover { color: var(--red-dark); }
-    a:focus-visible { outline: 3px solid #d69a00; outline-offset: 4px; border-radius: .2rem; }
-    .wrap { width: min(var(--content), calc(100% - 2rem)); margin-inline: auto; }
+
+    h1, h2, h3, .wordmark {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--red);
+      text-underline-offset: .2em;
+    }
+
+    a:hover {
+      color: var(--red-dark);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #d69a00;
+      outline-offset: 4px;
+      border-radius: .2rem;
+    }
+
+    .wrap {
+      width: min(var(--content), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+
     .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgb(255 255 255 / 94%); backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgb(255 255 255 / 94%);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid rgb(0 0 0 / 8%);
     }
-    .header-inner { min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .wordmark { color: var(--ink); text-decoration: none; font-weight: 850; letter-spacing: -.035em; line-height: 1.1; }
-    .wordmark span { display: block; color: var(--red); font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; margin-top: .2rem; }
-    nav ul { display: flex; align-items: center; gap: clamp(.65rem, 2vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
-    nav a { color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 700; }
-    nav a:hover { color: var(--red); }
+
+    .header-inner {
+      min-height: 4.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+    }
+
+    .wordmark span {
+      display: block;
+      color: var(--red);
+      font-size: .72rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: clamp(.65rem, 2vw, 1.5rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: var(--red);
+    }
+
+    /* Hero */
+
     .hero {
-      color: white; background: var(--red);
-      position: relative; overflow: hidden;
+      color: white;
+      background: var(--red);
+      position: relative;
+      overflow: hidden;
       isolation: isolate;
     }
+
     .hero::after {
-      content: ""; position: absolute; z-index: -1; width: 28rem; height: 28rem;
-      right: -12rem; bottom: -19rem; border: 1px solid rgb(255 255 255 / 22%); border-radius: 50%;
-      box-shadow: 0 0 0 2.5rem rgb(255 255 255 / 4%), 0 0 0 5rem rgb(255 255 255 / 4%);
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 28rem;
+      height: 28rem;
+      right: -12rem;
+      bottom: -19rem;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 2.5rem rgb(255 255 255 / 4%),
+        0 0 0 5rem rgb(255 255 255 / 4%);
     }
-    .hero-inner { padding-block: clamp(3rem, 8vw, 6.5rem); display: grid; gap: 2rem; align-items: center; }
-    .hero-copy { max-width: 38rem; }
-    .eyebrow { margin: 0 0 .75rem; color: inherit; font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
-    h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; }
-    h1 { margin: 0 0 1rem; font-size: clamp(2.5rem, 8vw, 5.5rem); max-width: 11ch; }
-    .hero-copy p:not(.eyebrow) { max-width: 34rem; margin: 0; color: rgb(255 255 255 / 88%); font-size: clamp(1.05rem, 2.3vw, 1.25rem); }
-    .hero-logo { width: min(100%, 22rem); justify-self: center; padding: 1.1rem; border-radius: 1.5rem; background: white; box-shadow: var(--shadow); }
-    .hero-logo img { width: 100%; height: auto; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.7rem; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .7rem 1.1rem; border: 2px solid white; border-radius: 999px; background: white; color: var(--red); font-weight: 800; text-decoration: none; }
-    .button:hover { background: transparent; color: white; }
-    .button.outline { background: transparent; color: white; }
-    .button.outline:hover { background: white; color: var(--red); }
-    main section { padding-block: clamp(3.5rem, 7vw, 6rem); }
-    .section-heading { max-width: 42rem; margin-bottom: 2rem; }
-    .kicker { margin: 0 0 .5rem; color: var(--red); font-size: .75rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
-    h2 { margin: 0 0 .75rem; font-size: clamp(2rem, 5vw, 3.2rem); }
-    .section-heading > p:last-child { margin: 0; color: var(--muted); }
-    .training-grid { display: grid; gap: 1rem; }
-    .training-card { padding: 1.35rem; border: 1px solid var(--line); border-top: .35rem solid var(--red); border-radius: var(--radius); background: white; box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 4%); }
-    .training-card h3 { margin: 0 0 .5rem; font-size: 1.45rem; }
-    .place { margin: 0 0 1.1rem; color: var(--muted); font-size: .92rem; }
-    .session { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: baseline; padding: .8rem 0; border-top: 1px solid var(--line); }
-    .session strong { font-weight: 750; }
-    .session time { color: var(--red); font-weight: 850; white-space: nowrap; }
-    .contact-line { margin: 1rem 0 0; font-size: .92rem; }
-    .welcome { margin: 1rem 0 0; padding: .8rem 1rem; border-radius: .75rem; background: #f7eeee; color: var(--red-dark); font-weight: 700; }
-    .trainers-section { background: var(--mist); }
-    .trainer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .trainer { overflow: hidden; margin: 0; border-radius: var(--radius); background: white; box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 6%); }
-    .trainer img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 25%; }
-    .trainer figcaption { padding: 1rem; }
-    .trainer strong { display: block; font-size: 1.05rem; }
-    .trainer a { display: inline-block; margin-top: .2rem; font-size: .92rem; }
-    .membership-grid { display: grid; gap: 2rem; align-items: start; }
-    .fee-table { width: 100%; border-collapse: collapse; border-radius: var(--radius); overflow: hidden; }
-    .fee-table th, .fee-table td { padding: .9rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
-    .fee-table thead { background: var(--ink); color: white; }
-    .fee-table tbody tr:nth-child(odd) { background: #f7f7f7; }
-    .fee-table td:last-child, .fee-table th:last-child { text-align: right; white-space: nowrap; }
-    .documents { padding: 1.35rem; border-radius: var(--radius); background: var(--mist); }
-    .documents h3 { margin: 0 0 .8rem; }
-    .documents ul { margin: 0; padding-left: 1.2rem; }
-    .documents li + li { margin-top: .55rem; }
-    .dates-section { color: white; background: var(--plum); }
-    .dates-section .kicker { color: #f0caca; }
-    .dates-section .section-heading > p:last-child { color: rgb(255 255 255 / 75%); }
-    .dates-layout { display: grid; gap: 1.5rem; align-items: start; }
-    .dates-photo { overflow: hidden; margin: 0; border-radius: var(--radius); }
-    .dates-photo img { width: 100%; height: 100%; max-height: 24rem; object-fit: cover; }
-    .event { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgb(255 255 255 / 20%); }
-    .event time { color: #f0caca; font-weight: 850; }
-    .event p { margin: 0; }
-    .jubilee { margin-top: 1rem; padding: 1.2rem; border: 1px solid rgb(255 255 255 / 30%); border-radius: var(--radius); background: rgb(255 255 255 / 7%); }
-    .jubilee strong { display: block; font-size: 1.15rem; }
-    .board-layout { display: grid; gap: 2rem; }
-    .board-copy p { color: var(--muted); }
-    .board-copy p:last-child { margin-bottom: 0; }
-    .board-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.25rem 0; padding: 0; list-style: none; }
-    .board-list li { padding: .9rem; border-left: .25rem solid var(--red); background: var(--mist); border-radius: 0 .65rem .65rem 0; }
-    .board-list strong { display: block; }
-    .constitution { display: inline-flex; margin-top: .5rem; }
-    .site-footer { color: white; background: #171717; }
-    .footer-main { display: grid; gap: 2rem; padding-block: 3rem; }
-    .site-footer h2 { font-size: 1.4rem; }
-    .site-footer h3 { margin: 0 0 .6rem; font-size: 1rem; }
-    .site-footer p { margin: 0; color: rgb(255 255 255 / 72%); }
-    .site-footer a { color: white; }
-    .legal { padding-block: 1rem; border-top: 1px solid rgb(255 255 255 / 15%); color: rgb(255 255 255 / 65%); font-size: .85rem; }
+
+    .hero-inner {
+      padding-block: clamp(3rem, 8vw, 6.5rem);
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 38rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: inherit;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: .8;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      max-width: 11ch;
+      font-weight: 800;
+    }
+
+    .hero-copy p:not(.eyebrow) {
+      max-width: 34rem;
+      margin: 0;
+      color: rgb(255 255 255 / 88%);
+      font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+    }
+
+    .hero-logo {
+      width: min(100%, 22rem);
+      justify-self: center;
+      padding: 1.1rem;
+      border-radius: 1.5rem;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-logo img {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.7rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      padding: .7rem 1.1rem;
+      border: 2px solid white;
+      border-radius: 999px;
+      background: white;
+      color: var(--red);
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: white;
+    }
+
+    .button.outline {
+      background: transparent;
+      color: white;
+    }
+
+    .button.outline:hover {
+      background: white;
+      color: var(--red);
+    }
+
+    /* General sections */
+
+    main section {
+      padding-block: clamp(3.5rem, 7vw, 6rem);
+    }
+
+    .section-heading {
+      max-width: 42rem;
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      margin: 0 0 .5rem;
+      color: var(--red);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 .75rem;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+    }
+
+    .section-heading > p:last-child {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Training */
+
+    .training-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .training-card {
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-top: .35rem solid var(--red);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 4%);
+    }
+
+    .training-card h3 {
+      margin: 0 0 .5rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .place {
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .session {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .75rem;
+      align-items: baseline;
+      padding: .8rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .session strong {
+      font-weight: 700;
+    }
+
+    .session time {
+      color: var(--red);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .contact-line {
+      margin: 1rem 0 0;
+      font-size: .92rem;
+    }
+
+    .welcome {
+      margin: 1rem 0 0;
+      padding: .8rem 1rem;
+      border-radius: .75rem;
+      background: #f7eeee;
+      color: var(--red-dark);
+      font-weight: 700;
+    }
+
+    /* Trainers */
+
+    .trainers-section {
+      background: var(--mist);
+    }
+
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .trainer {
+      overflow: hidden;
+      margin: 0;
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 6%);
+    }
+
+    .trainer img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .trainer figcaption {
+      padding: 1rem;
+    }
+
+    .trainer strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .trainer a {
+      display: inline-block;
+      margin-top: .2rem;
+      font-size: .92rem;
+    }
+
+    /* Membership */
+
+    .membership-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .fee-table th, .fee-table td {
+      padding: .9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fee-table thead {
+      background: var(--ink);
+      color: white;
+    }
+
+    .fee-table tbody tr:nth-child(odd) {
+      background: #f7f7f7;
+    }
+
+    .fee-table td:last-child,
+    .fee-table th:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .documents {
+      padding: 1.35rem;
+      border-radius: var(--radius);
+      background: var(--mist);
+    }
+
+    .documents h3 {
+      margin: 0 0 .8rem;
+      font-weight: 800;
+    }
+
+    .documents ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .documents li + li {
+      margin-top: .55rem;
+    }
+
+    /* Important dates - BLUE */
+
+    .dates-section {
+      color: white;
+      background: var(--blue);
+    }
+
+    .dates-section .kicker {
+      color: #ffb3b3;
+    }
+
+    .dates-section .section-heading > p:last-child {
+      color: rgb(255 255 255 / 82%);
+    }
+
+    .dates-layout {
+      display: grid;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .dates-photo {
+      overflow: hidden;
+      margin: 0;
+      border-radius: var(--radius);
+    }
+
+    .dates-photo img {
+      width: 100%;
+      height: 100%;
+      max-height: 24rem;
+      object-fit: cover;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgb(255 255 255 / 25%);
+    }
+
+    .event time {
+      color: #ffb3b3;
+      font-weight: 800;
+    }
+
+    .event p {
+      margin: 0;
+    }
+
+    .jubilee {
+      margin-top: 1rem;
+      padding: 1.2rem;
+      border: 1px solid rgb(255 255 255 / 30%);
+      border-left: .3rem solid #e35b65;
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 8%);
+    }
+
+    .jubilee strong {
+      display: block;
+      font-size: 1.15rem;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+    }
+
+    /* Board */
+
+    .board-layout {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .board-copy p {
+      color: var(--muted);
+    }
+
+    .board-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .board-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+      margin: 1.25rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .board-list li {
+      padding: .9rem;
+      border-left: .25rem solid var(--red);
+      background: var(--mist);
+      border-radius: 0 .65rem .65rem 0;
+    }
+
+    .board-list strong {
+      display: block;
+      font-weight: 800;
+    }
+
+    .constitution {
+      display: inline-flex;
+      margin-top: .5rem;
+    }
+
+    /* Footer */
+
+    .site-footer {
+      color: white;
+      background: #171717;
+    }
+
+    .footer-main {
+      display: grid;
+      gap: 2rem;
+      padding-block: 3rem;
+    }
+
+    .site-footer h2 {
+      font-size: 1.4rem;
+    }
+
+    .site-footer h3 {
+      margin: 0 0 .6rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .site-footer p {
+      margin: 0;
+      color: rgb(255 255 255 / 72%);
+    }
+
+    .site-footer a {
+      color: white;
+    }
+
+    .legal {
+      padding-block: 1rem;
+      border-top: 1px solid rgb(255 255 255 / 15%);
+      color: rgb(255 255 255 / 65%);
+      font-size: .85rem;
+    }
+
+    /* Tablet and desktop */
+
     @media (min-width: 42rem) {
-      .hero-inner { grid-template-columns: 1.25fr .75fr; }
-      .training-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .membership-grid { grid-template-columns: 1.15fr .85fr; }
-      .dates-layout { grid-template-columns: .85fr 1.15fr; }
-      .board-layout { grid-template-columns: 1fr .8fr; }
-      .footer-main { grid-template-columns: 1.2fr 1fr 1fr; }
+      .hero-inner {
+        grid-template-columns: 1.25fr .75fr;
+      }
+
+      .training-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .membership-grid {
+        grid-template-columns: 1.15fr .85fr;
+      }
+
+      .dates-layout {
+        grid-template-columns: .85fr 1.15fr;
+      }
+
+      .board-layout {
+        grid-template-columns: 1fr .8fr;
+      }
+
+      .footer-main {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
     }
+
+    /* Mobile */
+
     @media (max-width: 34rem) {
-      .header-inner { align-items: flex-start; flex-direction: column; padding-block: .8rem; }
-      nav { width: 100%; overflow-x: auto; padding-bottom: .15rem; }
-      nav ul { width: max-content; gap: 1rem; }
-      nav a { font-size: .82rem; }
-      .hero-logo { width: min(75%, 17rem); justify-self: start; }
-      .trainer-grid { grid-template-columns: 1fr; }
-      .trainer { display: grid; grid-template-columns: 7rem 1fr; align-items: center; }
-      .trainer img { height: 8rem; aspect-ratio: auto; }
-      .event { grid-template-columns: 1fr; gap: .15rem; }
-      .board-list { grid-template-columns: 1fr; }
-      .fee-table th, .fee-table td { padding: .75rem .65rem; font-size: .92rem; }
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-block: .8rem;
+      }
+
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: .15rem;
+      }
+
+      nav ul {
+        width: max-content;
+        gap: 1rem;
+      }
+
+      nav a {
+        font-size: .82rem;
+      }
+
+      .hero-logo {
+        width: min(75%, 17rem);
+        justify-self: start;
+      }
+
+      .trainer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trainer {
+        display: grid;
+        grid-template-columns: 7rem 1fr;
+        align-items: center;
+      }
+
+      .trainer img {
+        height: 8rem;
+        aspect-ratio: auto;
+      }
+
+      .event {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+      }
+
+      .board-list {
+        grid-template-columns: 1fr;
+      }
+
+      .fee-table th,
+      .fee-table td {
+        padding: .75rem .65rem;
+        font-size: .92rem;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#start">Judo Club Alt Garge<span>Gemeinsam stark</span></a>
+      <a class="wordmark" href="#start">
+        Judo Club Alt Garge
+        <span>Gemeinsam stark</span>
+      </a>
+
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="#training">Training</a></li>
@@ -173,11 +718,13 @@
           <p class="eyebrow">Judo Club Alt Garge e.V.</p>
           <h1 id="hero-title">Bewegung. Respekt. Gemeinschaft.</h1>
           <p>Judo für Kinder, Jugendliche und Erwachsene – und Kung Fu für Jugendliche und Erwachsene. Lerne uns kennen und komm zum Probetraining vorbei!</p>
+
           <div class="hero-actions">
             <a class="button" href="#training">Trainingszeiten ansehen</a>
             <a class="button outline" href="mailto:jc-alt-garge@gmx.de">Kontakt aufnehmen</a>
           </div>
         </div>
+
         <div class="hero-logo">
           <img src="images/2024_JCA_Logo_A.svg" alt="Logo des Judo Club Alt Garge e.V.">
         </div>
@@ -191,25 +738,58 @@
           <h2 id="training-title">Unsere Trainingszeiten</h2>
           <p>Hier findest du die passenden Trainingsgruppen und Hallen. Ein Probetraining ist herzlich willkommen.</p>
         </header>
+
         <div class="training-grid">
           <article class="training-card">
             <h3>Judo</h3>
-            <p class="place"><strong>Sporthalle Alt Garge</strong><br>Hauptstr. 12, 21354 Alt Garge</p>
-            <div class="session"><strong>Kinder</strong><time>Freitag · 17.30–19.00 Uhr</time></div>
-            <div class="session"><strong>Fortgeschrittene &amp; Erwachsene</strong><time>Freitag · 19.00–20.30 Uhr</time></div>
-            <p class="contact-line">Kontakt: Stefanie Herzer · <a href="tel:+4958521248">05852 / 1248</a><br>Jörg Steinhauer · <a href="tel:+495853978715">05853 / 978715</a></p>
+            <p class="place">
+              <strong>Sporthalle Alt Garge</strong><br>
+              Hauptstr. 12, 21354 Alt Garge
+            </p>
+
+            <div class="session">
+              <strong>Kinder</strong>
+              <time>Freitag · 17.30–19.00 Uhr</time>
+            </div>
+
+            <div class="session">
+              <strong>Fortgeschrittene &amp; Erwachsene</strong>
+              <time>Freitag · 19.00–20.30 Uhr</time>
+            </div>
+
+            <p class="contact-line">
+              Kontakt: Stefanie Herzer · <a href="tel:+4958521248">05852 / 1248</a><br>
+              Jörg Steinhauer · <a href="tel:+495853978715">05853 / 978715</a>
+            </p>
+
             <p class="welcome">Jugendliche und Erwachsene sind zum Schnuppertraining herzlich willkommen!</p>
           </article>
+
           <article class="training-card">
             <h3>Kung Fu</h3>
-            <p class="place"><strong>Sporthalle Neu Darchau</strong><br>Elbuferstraße 12, 29490 Neu Darchau</p>
-            <div class="session"><strong>Jugendliche &amp; Erwachsene</strong><time>Mittwoch · 20.00–21.30 Uhr</time></div>
-            <p class="contact-line">Mindestalter: 16 Jahre, jüngere nach Absprache<br>Kontakt: Kolja Bailly · <a href="tel:+491783583602">0178 / 3583602</a></p>
+            <p class="place">
+              <strong>Sporthalle Neu Darchau</strong><br>
+              Elbuferstraße 12, 29490 Neu Darchau
+            </p>
+
+            <div class="session">
+              <strong>Jugendliche &amp; Erwachsene</strong>
+              <time>Mittwoch · 20.00–21.30 Uhr</time>
+            </div>
+
+            <p class="contact-line">
+              Mindestalter: 16 Jahre, jüngere nach Absprache<br>
+              Kontakt: Kolja Bailly · <a href="tel:+491783583602">0178 / 3583602</a>
+            </p>
+
             <p class="welcome">Zum Schnuppertraining bist du herzlich willkommen!</p>
           </article>
         </div>
+
         <p style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 0;color:var(--muted);font-size:.9rem">
-          <a href="https://shop.teamshirts.de/judo-club-alt-garge" target="_blank" rel="noopener" aria-label="Zum offiziellen TeamShirts Vereinsshop"><img src="https://images.teamshirts.net/image/upload/q_auto,fl_lossy,f_auto,w_280,h_280/snippets/teamshirts-teamshop-siegel-square" width="72" height="72" alt="Offizieller TeamShirts Partner" loading="lazy"></a>
+          <a href="https://shop.teamshirts.de/judo-club-alt-garge" target="_blank" rel="noopener" aria-label="Zum offiziellen TeamShirts Vereinsshop">
+            <img src="https://images.teamshirts.net/image/upload/q_auto,fl_lossy,f_auto,w_280,h_280/snippets/teamshirts-teamshop-siegel-square" width="72" height="72" alt="Offizieller TeamShirts Partner" loading="lazy">
+          </a>
           <span>Auch im offiziellen Vereinsshop findest du unsere Teamkleidung.</span>
         </p>
       </div>
@@ -222,18 +802,30 @@
           <h2 id="trainer-title">Unser Judo-Trainerteam</h2>
           <p>Unsere Trainer begleiten dich mit Erfahrung und Freude am Sport.</p>
         </header>
+
         <div class="trainer-grid">
           <figure class="trainer">
             <img src="images/small/portrait_1.jpg" alt="Portrait von Trainerin Gesa Herzer" loading="lazy">
-            <figcaption><strong>Gesa Herzer</strong><a href="tel:+4958521248">05852 / 1248</a></figcaption>
+            <figcaption>
+              <strong>Gesa Herzer</strong>
+              <a href="tel:+4958521248">05852 / 1248</a>
+            </figcaption>
           </figure>
+
           <figure class="trainer">
             <img src="images/small/portrait_2.jpg" alt="Portrait von Trainerin Stefanie Herzer" loading="lazy">
-            <figcaption><strong>Stefanie Herzer</strong><a href="tel:+4958521248">05852 / 1248</a></figcaption>
+            <figcaption>
+              <strong>Stefanie Herzer</strong>
+              <a href="tel:+4958521248">05852 / 1248</a>
+            </figcaption>
           </figure>
+
           <figure class="trainer">
             <img src="images/small/portrait_3.jpg" alt="Portrait von Trainer Jörg Steinhauer" loading="lazy">
-            <figcaption><strong>Jörg Steinhauer</strong><a href="tel:+495853978715">05853 / 978715</a></figcaption>
+            <figcaption>
+              <strong>Jörg Steinhauer</strong>
+              <a href="tel:+495853978715">05853 / 978715</a>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -246,10 +838,16 @@
           <h2 id="membership-title">Mitglied werden</h2>
           <p>Ihr könnt jeweils nach den großen Schulferien in den Judo Club Alt Garge e.V. eintreten.</p>
         </header>
+
         <div class="membership-grid">
           <div>
             <table class="fee-table">
-              <thead><tr><th scope="col">Beitragsart</th><th scope="col">Pro Jahr</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Beitragsart</th>
+                  <th scope="col">Pro Jahr</th>
+                </tr>
+              </thead>
               <tbody>
                 <tr><td>Jugendliche</td><td>70 €</td></tr>
                 <tr><td>Erwachsene Einzelmitgliedschaft</td><td>100 €</td></tr>
@@ -259,6 +857,7 @@
               </tbody>
             </table>
           </div>
+
           <aside class="documents" aria-labelledby="documents-title">
             <h3 id="documents-title">Formulare &amp; Informationen</h3>
             <ul>
@@ -279,16 +878,22 @@
           <h2 id="dates-title">Wichtige Termine</h2>
           <p>Aktuelle Hinweise und Veranstaltungen des Vereins.</p>
         </header>
+
         <div class="dates-layout">
           <figure class="dates-photo">
             <img src="images/small/pic03.jpg" alt="Zwei Judoka beim gemeinsamen Training" loading="lazy">
           </figure>
+
           <div>
             <article class="event">
               <time datetime="2026-12-31">Ende 2026</time>
               <p>Vorbereitung des 60-jährigen Vereinsjubiläums.</p>
             </article>
-            <div class="jubilee"><strong>60 Jahre Judo Club Alt Garge</strong>Wir beginnen mit den Vorbereitungen für unser Vereinsjubiläum. Weitere Informationen folgen.</div>
+
+            <div class="jubilee">
+              <strong>60 Jahre Judo Club Alt Garge</strong>
+              Wir beginnen mit den Vorbereitungen für unser Vereinsjubiläum. Weitere Informationen folgen.
+            </div>
           </div>
         </div>
       </div>
@@ -303,12 +908,14 @@
           <p>Termine werden auf dieser Webseite rechtzeitig bekannt gegeben.</p>
           <a class="button" href="2023_JCA_Satzung_Onlineversion.pdf">Vereinssatzung (PDF)</a>
         </div>
+
         <div>
           <video controls muted playsinline preload="metadata" poster="images/small/pic03.jpg" style="width:100%;max-height:18rem;object-fit:cover;border-radius:var(--radius);margin-bottom:1rem">
             <source src="images/animation.webm" type="video/webm">
             <source src="images/animation.mp4" type="video/mp4">
             Dein Browser kann dieses Video leider nicht abspielen.
           </video>
+
           <ul class="board-list">
             <li><strong>1. Vorsitzende</strong>Nele Kosog</li>
             <li><strong>2. Vorsitzender</strong>Jörg Steinhauer</li>
@@ -327,17 +934,37 @@
         <h2>Judo Club Alt Garge e.V.</h2>
         <p>Vereinsregister des Amtsgerichts Lüneburg: VR 747<br>Vertretungsberechtigt ist die Vorsitzende.</p>
       </div>
+
       <div>
         <h3>Vorsitzende</h3>
-        <p>Nele Kosog<br><a href="tel:+495854967755">05854 / 967755</a><br>Landstraße 20<br>21354 Bleckede</p>
+        <p>
+          Nele Kosog<br>
+          <a href="tel:+495854967755">05854 / 967755</a><br>
+          Landstraße 20<br>
+          21354 Bleckede
+        </p>
       </div>
+
       <div>
         <h3>Impressum &amp; Kontakt</h3>
-        <p>Stefanie Herzer<br>Heinrich-Banse-Str. 3<br>21354 Bleckede<br><a href="tel:+4958521248">05852 / 1248</a><br><a href="mailto:jc-alt-garge@gmx.de">jc-alt-garge@gmx.de</a></p>
-        <p style="margin-top:1rem">Fotos: Stefan Kosog · <a href="https://www.stefankosog.com" target="_blank" rel="noopener">stefankosog.com</a><br>Logo: Ronja Schlüter · Design Schule Schwerin</p>
+        <p>
+          Stefanie Herzer<br>
+          Heinrich-Banse-Str. 3<br>
+          21354 Bleckede<br>
+          <a href="tel:+4958521248">05852 / 1248</a><br>
+          <a href="mailto:jc-alt-garge@gmx.de">jc-alt-garge@gmx.de</a>
+        </p>
+
+        <p style="margin-top:1rem">
+          Fotos: Stefan Kosog · <a href="https://www.stefankosog.com" target="_blank" rel="noopener">stefankosog.com</a><br>
+          Logo: Ronja Schlüter · Design Schule Schwerin
+        </p>
       </div>
     </div>
-    <div class="legal"><div class="wrap">© 2018–2026 Judo Club Alt Garge e.V.</div></div>
+
+    <div class="legal">
+      <div class="wrap">© 2018–2026 Judo Club Alt Garge e.V.</div>
+    </div>
   </footer>
 </body>
 </html>
